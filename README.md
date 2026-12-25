@@ -16,7 +16,7 @@ Needs Python 3.11 or newer. Nothing is installed or downloaded. It opens at http
 
 The Ministry of Internal Affairs publishes a table of its 13 crossings on [mpb.rks-gov.net](https://mpb.rks-gov.net/): waiting time and queue in both directions, for cars and lorries, with the time it was last changed. The app reads it live, at most once every five minutes.
 
-The past comes from 411 tables on 296 days, July 2020 to December 2026: 15,342 readings. All but the newest were kept by the Internet Archive. Since 25 December 2026 a GitHub job is set to keep a copy 38 times a day.
+The past comes from 413 tables on 296 days, July 2020 to December 2026: 15,446 readings. All but the newest were kept by the Internet Archive. New copies are not kept automatically yet, see [Collecting new readings](#collecting-new-readings).
 
 - "3–5 min" is the lowest value the ministry writes. We count the upper number.
 - The ministry estimates these waits. Nobody measured them with a clock.
@@ -34,7 +34,7 @@ It must first beat "same as last week at this hour" on 14 days collected live, w
 
 | Test | Forecast | Compared with |
 |---|---|---|
-| Learned up to 2024, scored on 2025 and 2026 (1,716 readings, only 23 long waits) | 0.0108 | 0.0283 one share per crossing |
+| Learned up to 2024, scored on 2025 and 2026 (1,768 readings, only 23 long waits) | 0.0131 | 0.0281 one share per crossing |
 | Readings that have one a week earlier (1,606 readings, 38 days) | 0.0793 | 0.1015 same as last week |
 
 The second win is thin: the likely range of the difference is −0.042 to −0.002. That is why the live test decides.
@@ -47,11 +47,20 @@ python start.py --pipeline
 
 Installs four packages in a folder of its own the first time, reads every stored page again, runs the forecast test and nine data tests, and writes `app/data.json`. If a test marked STOP fails, the old file stays.
 
-To keep your own copy of the table every ten minutes while the app is open:
+## Collecting new readings
+
+**Nothing collects by itself yet.** The GitHub job works when started by hand (5 of 5 runs on 25 December 2026). It also has a timetable of 38 runs a day, but GitHub had not started one timed run by that evening. No setting is wrong that we could find; GitHub does not promise timed runs, and others report long delays in new private repositories. The timetable stays switched on, so it may begin later. The other ways round need a new account or a stored key.
+
+Until then, start it by hand:
+
+- One reading: on GitHub open Actions, then `collect`, then "Run workflow".
+- Every ten minutes while the app is open, kept on this computer only:
 
 ```
 python start.py --collect
 ```
+
+Without regular new readings the forecast stays hidden. The current wait in the app does not depend on this: it is read from the ministry when you open it.
 
 Tests: `python -m pytest -q` (inside `.venv`).
 

@@ -10,8 +10,8 @@ It fetches the newest readings from GitHub, rebuilds everything, scores the fore
 
 | Date | What to check |
 |---|---|
-| **8 January 2027** (2 weeks) | Did GitHub collect every day? The gaps are in `app/data.json` under `live`. The New Year rush should be in the record. The forecast cannot be open yet: scoring needs a reading one week earlier, so it starts on 2 January. |
-| **22 January 2027** (4 weeks) | Up to 21 days can be scored. The forecast opens by itself if it wins on 14 days with 30 long waits. January after the holidays is quiet, so it may well stay closed. That is a correct result. |
+| **8 January 2027** (2 weeks) | First: has GitHub started the timetable (`gh run list --event schedule`)? If not, there are only hand-started readings and the rest of this row cannot be answered. The gaps are in `app/data.json` under `live`. The New Year rush should be in the record. The forecast cannot be open yet: scoring needs a reading one week earlier, so it starts on 2 January. |
+| **22 January 2027** (4 weeks) | Up to 21 days can be scored if collecting ran every day. The forecast opens by itself if it wins on 14 days with 30 long waits. January after the holidays is quiet, so it may well stay closed. That is a correct result. |
 | **19 February 2027** (8 weeks) | Same check. If long waits are still under 30, leave it until Easter or July. Do not lower the bar. |
 
 Each time, afterwards:

@@ -1,8 +1,8 @@
 {
  "note": "Real results from the pipeline, 2026-12-25. Misses are included.",
  "facts": {
-  "readings": 15342,
-  "tables": 411,
+  "readings": 15446,
+  "tables": 413,
   "days": 296,
   "first": "2020-07-31",
   "last": "2026-12-25",
@@ -40,7 +40,7 @@
    ],
    [
     2026,
-    37,
+    39,
     35
    ]
   ]
@@ -919,22 +919,22 @@
   "shown_in_app": false,
   "history": {
    "learned_from": 8808,
-   "scored_on": 1716,
+   "scored_on": 1768,
    "scored_days": 64,
    "long_waits_in_test": 23,
    "brier": {
-    "one share per crossing": 0.0283,
-    "share by season and time": 0.0139,
-    "boosted trees": 0.0108
+    "one share per crossing": 0.0281,
+    "share by season and time": 0.0145,
+    "boosted trees": 0.0131
    },
    "difference_to_baseline": {
     "share by season and time": [
-     -0.0171,
-     -0.0113
+     -0.0167,
+     -0.0101
     ],
     "boosted trees": [
-     -0.0208,
-     -0.0131
+     -0.0207,
+     -0.0072
     ]
    }
   },
@@ -976,11 +976,11 @@
      "boosted trees": 0.0124
     },
     "2026": {
-     "readings": 962,
+     "readings": 1014,
      "long_waits": 7,
-     "one share per crossing": 0.0233,
-     "share by season and time": 0.0118,
-     "boosted trees": 0.0084
+     "one share per crossing": 0.0232,
+     "share by season and time": 0.0128,
+     "boosted trees": 0.0121
     }
    },
    "against_last_week": {
