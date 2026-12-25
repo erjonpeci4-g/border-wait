@@ -3,8 +3,8 @@ name: collect
 # Every half hour by day, every hour by night (times are UTC). One page is read per run.
 on:
   schedule:
-    - cron: "11,41 5-18 * * *"
-    - cron: "11 0-4,19-23 * * *"
+    - cron: "7,37 5-18 * * *"
+    - cron: "7 0-4,19-23 * * *"
   workflow_dispatch:
 permissions:
   contents: write
