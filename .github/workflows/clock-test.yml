@@ -1,0 +1,12 @@
+name: clock-test
+# Temporary: shows whether GitHub starts timed runs for this repo at all. Removed after the check.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+permissions: {}
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - run: date -u
