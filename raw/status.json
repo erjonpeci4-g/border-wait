@@ -1,7 +1,7 @@
 {
- "checked_at": "2026-12-25T15:26:02+00:00",
- "pages": 16,
- "failed": 0,
- "newest_official": "2026-12-25T16:08:00+01:00",
+ "checked_at": "2026-12-25T15:31:42+00:00",
+ "status": "ok",
+ "block": "da7180d1d6604b59",
+ "ministry_updated_at": "2026-12-25T14:20:18+01:00",
  "quiet": false
 }
