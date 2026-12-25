@@ -12,12 +12,11 @@ import json
 import pathlib
 import re
 import sys
-from zoneinfo import ZoneInfo
 
+from .clock import KOSOVO
 from .web import fetch
 
 HOME = "https://mpb.rks-gov.net/"
-KOSOVO = ZoneInfo("Europe/Belgrade")  # same clock as Pristina
 QUIET_HOURS = 12  # the ministry's own time stamp may not get older than this
 FIELDS = ["fetched_at", "source", "status", "block", "url"]
 

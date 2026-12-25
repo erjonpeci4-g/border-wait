@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Border Wait</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='7' width='26' height='18' rx='2' fill='none' stroke='%2327357d' stroke-width='3' transform='rotate(-6 16 16)'/><path d='M9 16h13m-5-4 5 4-5 4' stroke='%2327357d' stroke-width='3' fill='none' transform='rotate(-6 16 16)'/></svg>">
+<style>
+@font-face{font-family:Schibsted;src:url(fonts/schibsted-latin.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Schibsted;src:url(fonts/schibsted-latin-ext.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+/* blue ink = what the ministry reports; red ink = 20 minutes or more. Nothing else is coloured. */
+:root{--paper:#edf0e6;--page:#f8f9f3;--ink:#27357d;--red:#b01f2e;--text:#1c2136;--soft:#565c70;--line:#cdd2c4}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--text);font:17px/1.45 Schibsted,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;text-align:left}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:3px}
+main{max-width:1060px;min-height:100vh;margin:0 auto;padding:22px 20px 40px;background:var(--page);position:relative;isolation:isolate}
+/* the fine wave lines of a passport page */
+main::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28'%3E%3Cg fill='none' stroke='%23d5dccb' stroke-width='.8'%3E%3Cpath d='M0 7q30-12 60 0t60 0'/%3E%3Cpath d='M0 14q30 12 60 0t60 0'/%3E%3Cpath d='M0 21q30-12 60 0t60 0'/%3E%3C/g%3E%3C/svg%3E")}
+header{display:flex;align-items:baseline;gap:14px}
+h1{font-size:23px;font-weight:800;letter-spacing:-.01em;flex:1}
+h1 button{font-weight:800;padding:0}
+.lang{display:flex;gap:4px}
+.lang button{padding:6px 9px;font-size:15px;font-weight:600;color:var(--soft)}
+.lang [aria-pressed=true]{color:var(--text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+h2{font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.015em}
+h3{font-size:18px;font-weight:700}
+.soft{color:var(--soft)} .small{font-size:15px} .red{color:var(--red)}
+.pick{display:grid;gap:12px;margin:20px 0 26px}
+.way{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--text);border-radius:6px;overflow:hidden;background:#fff}
+.way button{padding:13px 10px;text-align:center;font-weight:700}
+.way [aria-pressed=true]{background:var(--text);color:#fff}
+.through{display:flex;flex-wrap:wrap;gap:8px}
+.through button{padding:8px 13px;border:1.5px solid var(--line);border-radius:6px;background:#fff;font-size:16px}
+.through [aria-pressed=true]{border-color:var(--text);box-shadow:inset 0 0 0 1px var(--text);font-weight:700}
+.now{display:grid;gap:30px}
+.stampbox{padding:20px 0 6px;display:grid;justify-items:center;gap:22px}
+.stamp{display:block;width:min(100%,350px);color:var(--ink);border:4px solid;border-radius:4px;padding:12px 18px 11px;transform:rotate(-3deg);filter:url(#wornink);text-transform:uppercase;line-height:1.1;background:none;text-align:left}
+.stamp.out{border-radius:26px}
+.stamp.long{color:var(--red)}
+.stamp .top,.stamp .foot{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;letter-spacing:.08em}
+.stamp svg{width:52px;height:22px}
+.stamp b{display:block;font-size:25px;font-weight:800;margin-top:9px}
+.stamp i{display:block;font-style:normal;font-size:64px;font-weight:900;letter-spacing:-.04em;line-height:1;margin:2px 0 9px}
+.stamp i small{font-size:26px;letter-spacing:0;font-weight:800;margin-left:6px}
+.go{display:block;width:100%;background:var(--ink);color:#fff;border-radius:6px;padding:15px 20px;font-weight:700;font-size:18px;text-align:center}
+.go:hover{background:#1d2963}
+.rows{list-style:none;padding:0;border-top:2px solid var(--text)}
+.rows button,.rows .row{display:grid;grid-template-columns:1fr auto;gap:2px 14px;width:100%;padding:12px 2px;border-bottom:1px solid var(--line);align-items:baseline}
+.rows button:hover b{text-decoration:underline;text-underline-offset:4px}
+.rows b{font-weight:700;font-size:18px} .rows .min{font-weight:800;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows .soft{font-size:15px} .rows .right{text-align:right}
+.back{padding:8px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px;margin-bottom:8px}
+form{display:grid;gap:14px;margin:16px 0 26px}
+label{display:grid;gap:5px;font-weight:600;font-size:16px}
+input,select{padding:12px 8px;font-size:16px;border:1.5px solid var(--text);border-radius:6px;background:#fff;width:100%;min-height:50px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bars{display:grid;gap:7px;margin:14px 0 8px}
+.bar{display:grid;grid-template-columns:58px 1fr 104px;gap:10px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums}
+.bar span.track{height:18px;border-left:1.5px solid var(--text)}
+.bar span.fill{display:block;height:100%;background:var(--red);border-radius:0 4px 4px 0}
+.bar.sel{font-weight:800}
+.block{margin-top:30px;display:grid;gap:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 8px 9px 0;border-bottom:1px solid var(--line);font-weight:400}
+thead th{font-size:15px;color:var(--soft);border-bottom:2px solid var(--text)} td{font-weight:700}
+footer{margin-top:38px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--soft);display:grid;gap:8px}
+summary{cursor:pointer;font-weight:600;color:var(--text)} details p{margin-top:8px;max-width:68ch}
+@media(min-width:820px){
+ main{padding:34px 56px 50px}
+ .pick{grid-template-columns:340px 1fr;gap:22px;align-items:center}
+ .through button{padding:8px 11px}
+ .now{grid-template-columns:380px 1fr;gap:56px;align-items:start}
+ .narrow{max-width:640px}
+}
+@media(prefers-reduced-motion:no-preference){.stamp.fresh{animation:press .28s ease-out}@keyframes press{from{transform:rotate(-3deg) scale(1.25);opacity:0}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wornink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 3.9" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
+<main>
+<header><h1><button id="home"></button></h1><div class="lang"><button data-lang="sq">Shqip</button><button data-lang="en">English</button></div></header>
+<div id="view" aria-live="polite"></div>
+<footer id="foot"></footer>
+</main>
+<script>
+const T={
+en:{name:"Border Wait",in:"Into Kosovo",out:"Out of Kosovo",any:"Any border",RS:"Serbia",MK:"North Macedonia",AL:"Albania",ME:"Montenegro",
+ calm:"No long waits now",short:"Shortest wait now",all:"All reported waits are long now",min:"min",queue:"queue",m:"m",plan:"Plan a trip",others:"Shortest first",tied:(a,n)=>`${a} of ${n} crossings`,
+ upd:a=>`The ministry last changed its table ${a} ago.`,saved:d=>`No connection to the ministry. This is a saved table from ${d}.`,loading:"Asking the ministry…",
+ back:"Back",when:"When do you reach the border?",day:"Day",part:"Season",thin:"No bar: fewer than 8 readings.",hour:"Time",
+ usual:"What it was usually like",at:(d,h)=>`${d}, around ${h}`,longIn:(a,n)=>`20 min or more in ${a} of ${n} readings`,typ:x=>`up to ${x} min`,typLabel:"usually",
+ few:n=>`only ${n} readings, too few to say`,wide:"all hours of the season, because this hour has few readings",
+ notFc:"These are past readings, not a forecast.",closed:"closed",closedNow:"closed now",example:"Use an example",chance:p=>`${p}% chance of 20 min or more`,fc:"Forecast for that day",
+ was:x=>`Reported closed in ${x.tables} ${x.tables===1?"table":"tables"} we hold, the last from ${day(x.last)}.`,besth:(a,s,n)=>`Best time at this crossing: ${a} (long waits in ${s} of ${n} readings).`,
+ season:{summer:"summer holidays, 10 July to 31 August","new-year":"New Year holidays, 18 December to 10 January",normal:"the rest of the year"},
+ seasonShort:{summer:"Summer","new-year":"New Year",normal:"Rest of the year"},
+ breaks:b=>`Off school or on public holiday that day: ${b}.`,DE:"Germany",CH:"Switzerland",AT:"Austria",of:"of the regions",
+ car:"Cars",truck:"Lorries",reported:"Reported now",road:"Road to the crossing",snow:"snow",ice:"ice",fog:"fog",landslide:"landslide",clear:"no snow, ice, fog or landslide reported",
+ byhour:"Waits of 20 minutes or more, by time of day",longest:"Longest wait we found",src:"see the ministry's page of that day",map:"Open in maps",to:"towards",
+ detour:"Driving time to another crossing is not counted. Small crossings can have limits: check before you go.",
+ source:"Waits: Ministry of Internal Affairs of Kosovo, <a href='https://mpb.rks-gov.net/' target='_blank' rel='noopener'>mpb.rks-gov.net</a>. This page is not run by the ministry.",
+ about:"About the numbers",
+ facts:f=>`The past comes from ${f.tables} tables the ministry published on ${f.days} different days between ${day(f.first)} and ${day(f.last)}. Copies from before our own collecting were kept by the Internet Archive. The summers of 2021, 2023 and 2024 have many, the summers of 2022, 2025 and 2026 very few.`,
+ collect:l=>`We have collected the table ourselves since ${day(l.since.slice(0,10))}: ${l.ok} of ${l.visits} visits worked.`,
+ bound:"“3–5 min” is the lowest value the ministry writes. We count the upper number.",
+ gate:g=>`No forecast is shown yet. It must first beat “same as last week at this hour” on ${g.days_needed} days; so far ${g.days_scored} are scored.`,open:"The forecast passed its test.",
+ checks:(a,n,s)=>`${a} of ${n} data checks passed at the last build. ${s} values were set aside because they made no sense.`,
+ credit:"School breaks: OpenHolidays API (ODbL)."},
+sq:{name:"Pritja në kufi",in:"Hyrje në Kosovë",out:"Dalje nga Kosova",any:"Çdo kufi",RS:"Serbia",MK:"Maqedonia e Veriut",AL:"Shqipëria",ME:"Mali i Zi",
+ calm:"Tani s’ka pritje të gjata",short:"Pritja më e shkurtër tani",all:"Tani ka pritje të gjata kudo",min:"min",queue:"kolona",m:"m",plan:"Planifiko udhëtimin",others:"Nga më e shkurtra",tied:(a,n)=>`${a} nga ${n} pika`,
+ upd:a=>`Ministria e ka ndryshuar tabelën para ${a}.`,saved:d=>`S’ka lidhje me ministrinë. Kjo është tabela e ruajtur e datës ${d}.`,loading:"Po pyesim ministrinë…",
+ back:"Kthehu",when:"Kur arrin në kufi?",day:"Dita",part:"Sezoni",thin:"Pa shirit: më pak se 8 matje.",hour:"Ora",
+ usual:"Si ka qenë zakonisht",at:(d,h)=>`${d}, rreth orës ${h}`,longIn:(a,n)=>`20 min ose më shumë në ${a} nga ${n} matje`,typ:x=>`deri në ${x} min`,typLabel:"zakonisht",
+ few:n=>`vetëm ${n} matje, shumë pak për përgjigje`,wide:"të gjitha orët e sezonit, sepse për këtë orë ka pak matje",
+ notFc:"Këto janë matje të kaluara, jo parashikim.",closed:"mbyllur",closedNow:"tani e mbyllur",example:"Përdor një shembull",chance:p=>`${p}% mundësi për 20 min ose më shumë`,fc:"Parashikimi për atë ditë",
+ was:x=>`E raportuar e mbyllur në ${x.tables} ${x.tables===1?"tabelë":"tabela"} që kemi, e fundit më ${day(x.last)}.`,besth:(a,s,n)=>`Koha më e mirë këtu: ${a} (pritje të gjata në ${s} nga ${n} matje).`,
+ season:{summer:"pushimet verore, 10 korrik deri 31 gusht","new-year":"festat e fundvitit, 18 dhjetor deri 10 janar",normal:"pjesa tjetër e vitit"},
+ seasonShort:{summer:"Vera","new-year":"Fundviti",normal:"Pjesa tjetër e vitit"},
+ breaks:b=>`Pushim shkollor ose festë atë ditë: ${b}.`,DE:"Gjermani",CH:"Zvicër",AT:"Austri",of:"e rajoneve",
+ car:"Vetura",truck:"Kamionë",reported:"Pritja tani",road:"Rruga deri në kufi",snow:"borë",ice:"akull",fog:"mjegull",landslide:"rrëshqitje dheu",clear:"nuk raportohet borë, akull, mjegull apo rrëshqitje dheu",
+ byhour:"Pritjet 20 minuta ose më shumë, sipas orës",longest:"Pritja më e gjatë që gjetëm",src:"shiko faqen e ministrisë të asaj dite",map:"Hape në hartë",to:"drejt",
+ detour:"Koha e vozitjes deri te një pikë tjetër nuk është llogaritur. Pikat e vogla mund të kenë kufizime: kontrollo para se të nisesh.",
+ source:"Pritjet: Ministria e Punëve të Brendshme e Kosovës, <a href='https://mpb.rks-gov.net/' target='_blank' rel='noopener'>mpb.rks-gov.net</a>. Kjo faqe nuk është e ministrisë.",
+ about:"Rreth numrave",
+ facts:f=>`E kaluara vjen nga ${f.tables} tabela që ministria i ka publikuar në ${f.days} ditë të ndryshme mes ${day(f.first)} dhe ${day(f.last)}. Kopjet e vjetra i ka ruajtur Internet Archive. Për verat 2021, 2023 dhe 2024 ka shumë, për verat 2022, 2025 dhe 2026 shumë pak.`,
+ collect:l=>`Vetë e mbledhim tabelën që nga ${day(l.since.slice(0,10))}: ${l.ok} nga ${l.visits} vizita kanë funksionuar.`,
+ bound:"“3–5 min” është vlera më e ulët që shkruan ministria. Ne llogarisim numrin e sipërm.",
+ gate:g=>`Ende nuk shfaqim parashikim. Së pari duhet ta mposhtë “njësoj si javën e kaluar në këtë orë” në ${g.days_needed} ditë; deri tani janë vlerësuar ${g.days_scored}.`,open:"Parashikimi e kaloi testin.",
+ checks:(a,n,s)=>`${a} nga ${n} kontrolle të të dhënave kaluan herën e fundit. ${s} vlera u lanë anash sepse s’kishin kuptim.`,
+ credit:"Pushimet shkollore: OpenHolidays API (ODbL)."}};
+const MONTHS={en:"January February March April May June July August September October November December".split(" "),sq:"janar shkurt mars prill maj qershor korrik gusht shtator tetor nëntor dhjetor".split(" ")};
+const DAYS={en:"Sunday Monday Tuesday Wednesday Thursday Friday Saturday".split(" "),sq:"E diel,E hënë,E martë,E mërkurë,E enjte,E premte,E shtunë".split(",")};
+const store={get:k=>{try{return localStorage.getItem(k)}catch{}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+let D,NOW=null,L=store.get("lang")||(navigator.language.startsWith("sq")?"sq":"en");
+const S={dir:store.get("dir")||"in",via:"any",date:"",time:"08:00",season:null};
+const $=s=>document.querySelector(s),t=()=>T[L];
+const day=iso=>{const[y,m,d]=iso.split("-");return`${+d} ${MONTHS[L][m-1]} ${y}`};
+const mins=w=>w.min===w.max?`${w.max}`:`${w.min}–${w.max}`;
+const kosovo=d=>Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Belgrade",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(d).map(p=>[p.type,p.value]));
+const seasonOf=iso=>{const[,m,d]=iso.split("-").map(Number);return m===7&&d>=10||m===8?"summer":m===12&&d>=18||m===1&&d<=10?"new-year":"normal"};
+const ago=iso=>{const x=Math.max(0,Math.round((Date.now()-new Date(iso))/6e4)),h=Math.floor(x/60);return h>47?`${Math.round(h/24)} ${L==="en"?"days":"ditë"}`:h?`${h} h ${x%60} min`:`${x} min`};
+const ids=()=>Object.keys(D.crossings).filter(c=>S.via==="any"||D.crossings[c].country===S.via);
+const ARROW='<svg viewBox="0 0 52 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M2 15v-4l5-1 4-5h10l4 5h3v5z"/><circle cx="9" cy="16" r="2.6" fill="currentColor"/><circle cx="21" cy="16" r="2.6" fill="currentColor"/><path d="M34 11h15m-6-6 6 6-6 6"/></svg>';
+
+function controls(){return`<div class="pick"><div class="way" role="group">${["in","out"].map(d=>`<button data-dir="${d}" aria-pressed="${S.dir===d}">${t()[d]}</button>`).join("")}</div>
+<div class="through" role="group">${["any","RS","MK","AL","ME"].map(c=>`<button data-via="${c}" aria-pressed="${S.via===c}">${t()[c]}</button>`).join("")}</div></div>`}
+
+const row=(c,right,under)=>`<li><button data-c="${c}"><b>${D.crossings[c].name}</b>${right}<span class="soft">${t()[D.crossings[c].country]}</span><span class="soft right">${under}</span></button></li>`;
+function nowView(){
+ if(!NOW)return controls()+`<p class="soft">${t().loading}</p>`;
+ const every=ids().map(c=>({c,w:NOW.waits[c]?.[S.dir]?.car})).filter(x=>x.w),list=every.filter(x=>!x.w.closed).sort((a,b)=>a.w.max-b.w.max||a.w.min-b.w.min),shut=every.filter(x=>x.w.closed);
+ if(!list.length)return controls()+`<ul class="rows">${shut.map(x=>row(x.c,`<span class="min red">${t().closed}</span>`,"")).join("")}</ul>`;
+ const best=list[0],tied=list.filter(x=>x.w.max===best.w.max&&x.w.min===best.w.min).length,k=kosovo(new Date(NOW.updated_at)),long=best.w.max>=20;
+ const head=long?t().all:list.every(x=>x.w.max<20)?t().calm:t().short;
+ const line=NOW.live?t().upd(ago(NOW.updated_at)):t().saved(`${day(`${k.year}-${k.month}-${k.day}`)} ${k.hour}:${k.minute}`);
+ return controls()+`<div class="now"><section><h2>${head}</h2><p class="soft small" style="margin-top:6px">${line}</p>
+ <div class="stampbox"><button class="stamp fresh ${S.dir} ${long?"long":""}" ${tied>2?'data-to="list"':`data-c="${best.c}"`}><span class="top"><span>${t()[S.dir]}</span>${ARROW}</span><b>${tied>2?t().tied(tied,list.length):D.crossings[best.c].name}</b><i>${mins(best.w)}<small>${t().min}</small></i><span class="foot"><span>${k.day}.${k.month}.${k.year}</span><span>${k.hour}:${k.minute}</span></span></button>
+ <button class="go" data-go="plan">${t().plan}</button></div></section>
+ <section id="list"><h3 style="margin-bottom:10px">${t().others}</h3><ul class="rows">${list.map(({c,w})=>row(c,`<span class="min ${w.max>=20?"red":""}">${mins(w)} ${t().min}</span>`,w.queue?`${t().queue} ${w.queue} ${t().m}`:"")).join("")+shut.map(x=>row(x.c,`<span class="min red">${t().closed}</span>`,"")).join("")}</ul></section></div>`}
+
+const LEAST=8;
+function past(c,date,hour){const s=seasonOf(date),b=D.usual[c]?.[S.dir]?.[s]?.[Math.floor(hour/3)],w=D.whole[c]?.[S.dir]?.[s];
+ return b&&b[0]>=LEAST?{n:b[0],p90:b[3],med:b[2],s:b[5],wide:false}:w&&w[0]>=LEAST?{n:w[0],p90:w[3],med:w[2],s:w[4],wide:true}:{n:w?w[0]:0,few:true}}
+const august=()=>{const k=kosovo(new Date()),y=+k.year+(k.month>"07"?1:0);return`${y}-08-01`};
+const span3=i=>`${String(i*3).padStart(2,"0")}–${String(i*3+3).padStart(2,"0")}`;
+
+function planView(){
+ const x=new Date(S.date+"T12:00"),hour=+S.time.split(":")[0],b=D.breaks[S.date],fc=D.coming?.[S.date],chance=c=>fc?.[c]?.[S.dir]?.[Math.floor(hour/3)];
+ const list=ids().map(c=>({c,p:past(c,S.date,hour)})).sort((a,b)=>fc?chance(a.c)-chance(b.c):!!a.p.few-!!b.p.few||a.p.s/a.p.n-b.p.s/b.p.n||a.p.p90-b.p.p90||a.p.med-b.p.med);
+ const wide=list.some(x=>x.p.wide);
+ return`<button class="back" data-go="now">${t().back}</button><h2>${t().when}</h2>${controls()}
+ <form class="narrow" style="margin-top:0"><div class="two"><label>${t().day}<input type="date" id="date" value="${S.date}" required></label><label>${t().hour}<input type="time" id="time" value="${S.time}" step="3600" required></label></div><button type="button" class="back" data-ex="1" style="justify-self:start;margin:0">${t().example}: ${day(august())}, 10:00</button></form>
+ <section class="narrow"><h3>${fc?t().fc:t().usual}</h3><p class="soft small" style="margin:4px 0 12px">${t().at(`${DAYS[L][x.getDay()]} ${day(S.date)}`,S.time)}. ${t().seasonShort[seasonOf(S.date)]}: ${t().season[seasonOf(S.date)]}${wide?"; "+t().wide:""}.${fc?"":" "+t().notFc}</p>
+ <ul class="rows">${list.map(({c,p})=>`<li><button data-c="${c}"><b>${D.crossings[c].name}</b><span class="min">${fc?t().chance(chance(c)):p.few?"":`<span class="soft">${t().typLabel}</span> ${t().typ(p.med)}`}</span><span class="${!p.few&&p.s/p.n>=.2?"red":"soft"}" style="font-size:15px">${p.few?t().few(p.n):t().longIn(p.s,p.n)}</span><span class="soft right">${NOW?.waits[c]?.[S.dir]?.car?.closed?`<span class="red">${t().closedNow}</span>`:t()[D.crossings[c].country]}</span></button></li>`).join("")}</ul>
+ <p class="soft small" style="margin-top:14px">${t().detour}</p>${b?`<p class="soft small" style="margin-top:8px">${t().breaks(["DE","CH","AT"].map((c,i)=>`${t()[c]} ${Math.round(b[i]*100)}%`).join(", ")+" "+t().of)}</p>`:""}</section>`}
+
+function oneView(c){
+ const x=D.crossings[c],w=NOW?.waits[c],r=NOW?.roads?.[c],season=S.season||seasonOf(S.date);
+ const blocks=D.usual[c]?.[S.dir]?.[season]||[],lo=D.longest[c]?.[S.dir],sel=Math.floor(+S.time.split(":")[0]/3);
+ const ok=blocks.map((b,i)=>b&&b[0]>=LEAST?{i,r:b[5]/b[0],b}:null).filter(Boolean),best=[...ok].sort((a,b)=>a.r-b.r||a.b[3]-b.b[3])[0];
+ const cell=(v,d)=>{const y=w?.[d]?.[v];return y?.closed?`<span class="red">${t().closed}</span>`:y?`<span class="${y.max>=20?"red":""}">${mins(y)} ${t().min}</span>${y.queue?`<br><span class="soft small" style="font-weight:400">${t().queue} ${y.queue} ${t().m}</span>`:""}`:"–"};
+ const bad=r?["snow","ice","fog","landslide"].filter(k=>r[k]).map(k=>t()[k]):null;
+ return`<button class="back" data-go="back">${t().back}</button><div class="narrow"><h2>${x.name}</h2><p class="soft">${t().to} ${x.other}, ${t()[x.country]}. <a href="https://www.openstreetmap.org/search?query=${encodeURIComponent(x.name+" Kosovo")}" target="_blank" rel="noopener">${t().map}</a></p>
+ <div class="block"><h3>${t().reported}</h3>${w?`<table><thead><tr><th></th><th>${t().in}</th><th>${t().out}</th></tr></thead><tbody>${["car","truck"].map(v=>`<tr><th>${t()[v]}</th><td>${cell(v,"in")}</td><td>${cell(v,"out")}</td></tr>`).join("")}</tbody></table>`:"–"}
+ ${bad?`<p class="small">${t().road}: ${bad.length?`<b>${bad.join(", ")}</b>`:t().clear}</p>`:""}${D.closures[c]?.[S.dir]?`<p class="small soft">${t().was(D.closures[c][S.dir])}</p>`:""}</div>
+ <div class="block"><h3>${t().byhour}</h3><div class="two"><label>${t().part}<select id="season">${Object.keys(t().season).map(s=>`<option value="${s}" ${s===season?"selected":""}>${t().seasonShort[s]}</option>`).join("")}</select></label><label>&nbsp;<select id="dirsel">${["in","out"].map(d=>`<option value="${d}" ${d===S.dir?"selected":""}>${t()[d]}</option>`).join("")}</select></label></div>
+ ${ok.length?`<div class="bars">${Array.from({length:8},(_,i)=>{const b=blocks[i],e=!b||b[0]<LEAST;return`<div class="bar" title="${b?t().longIn(b[5],b[0]):""}"><span>${span3(i)}</span><span class="track">${e?"":`<span class="fill" style="width:${100*b[5]/b[0]}%"></span>`}</span><span class="${e?"soft":""}">${b?`${b[5]} / ${b[0]}`:"0"}</span></div>`}).join("")}</div><p class="small">${t().besth(span3(best.i),best.b[5],best.b[0])} <span class="soft">${t().notFc}${blocks.some(b=>!b||b[0]<LEAST)?" "+t().thin:""}</span></p>`:`<p class="soft">${t().few(D.whole[c]?.[S.dir]?.[season]?.[0]||0)}</p>`}</div>
+ ${lo&&lo.max>=20?`<div class="block"><h3>${t().longest}</h3><p><b>${mins(lo)} ${t().min}</b>${lo.queue?`, ${t().queue} ${lo.queue} ${t().m}`:""}, ${t()[S.dir][0].toLowerCase()+t()[S.dir].slice(1)}, ${day(lo.at.slice(0,10))}, ${lo.at.slice(11,16)}. <a href="${lo.url}" target="_blank" rel="noopener">${t().src}</a></p></div>`:""}</div>`}
+
+function foot(){const g=D.forecast?.live_gate;$("#foot").innerHTML=`<p>${t().source}</p><details ${foot.open?"open":""}><summary>${t().about}</summary><p>${t().bound}</p><p>${t().facts(D.facts)}</p><p>${D.live.since?t().collect(D.live):""}</p><p>${g?g.open?t().open:t().gate(g):""}</p><p>${t().checks(D.tests.filter(x=>x.passed).length,D.tests.length,D.set_aside.reduce((a,x)=>a+x[1],0))}</p><p>${t().credit}</p></details>`;$("#foot details").ontoggle=e=>foot.open=e.target.open}
+function draw(){const h=location.hash.slice(1);document.documentElement.lang=L;document.title=t().name;$("#home").textContent=t().name;
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===L));
+ $("#view").innerHTML=D.crossings[h]?oneView(h):h==="plan"?planView():nowView();foot()}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.lang){L=d.lang;store.set("lang",L)}else if(d.dir){S.dir=d.dir;store.set("dir",S.dir)}else if(d.via)S.via=d.via
+ else if(d.ex){S.date=august();S.time="10:00";S.dir="out"}
+ else if(d.c){S.season=null;location.hash=d.c;scrollTo(0,0);return}else if(d.go==="back"){history.length>1?history.back():location.hash="";return}
+ else if(d.go){location.hash=d.go==="now"?"":d.go;scrollTo(0,0);return}else if(d.to){$("#"+d.to).scrollIntoView({behavior:"smooth"});return}else if(b.id==="home"){location.hash="";return}else return;draw()});
+document.addEventListener("change",e=>{const i=e.target;if(i.id==="date"&&i.value)S.date=i.value,S.season=null;else if(i.id==="time"&&i.value)S.time=i.value;else if(i.id==="season")S.season=i.value;else if(i.id==="dirsel")S.dir=i.value;else return;draw()});
+document.addEventListener("submit",e=>e.preventDefault());
+addEventListener("hashchange",draw);
+async function ask(){try{const r=await(await fetch("api/now")).json();NOW=r.live?r:{...D.now,live:false}}catch{NOW={...D.now,live:false}}draw()}
+(async()=>{D=await(await fetch("data.json")).json();const k=kosovo(new Date(Date.now()+864e5));S.date=`${k.year}-${k.month}-${k.day}`;draw();await ask();setInterval(()=>{if(!location.hash)ask()},3e5)})();
+</script>
+</body>
+</html>

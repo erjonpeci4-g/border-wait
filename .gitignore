@@ -5,3 +5,5 @@ __pycache__/
 /dist/
 *.log
 .pytest_cache/
+data/border.duckdb
+data/forecast_coming.json

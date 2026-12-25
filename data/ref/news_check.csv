@@ -1,0 +1,44 @@
+ministry_time,exact_time,crossing,direction,wait_min,wait_max,queue_m,publisher,url
+2026-12-25 09:37,yes,merdare,in,5,10,,Zëri,https://zeri.info/aktuale/pa-pritje-ne-pikat-kufitare-ne-prag-te-festave-te-fundvitit/
+2026-12-25 09:37,yes,merdare,out,5,10,,Zëri,https://zeri.info/aktuale/pa-pritje-ne-pikat-kufitare-ne-prag-te-festave-te-fundvitit/
+2026-12-24 06:42,yes,merdare,in,5,10,,KosovaPress,https://kosovapress.com/article/ardhja-e-mergates-kjo-eshte-gjendja-ne-pikat-kufitare
+2026-12-24 06:42,yes,merdare,out,5,10,,KosovaPress,https://kosovapress.com/article/ardhja-e-mergates-kjo-eshte-gjendja-ne-pikat-kufitare
+2026-12-24 06:42,yes,vermice,in,5,10,,KosovaPress,https://kosovapress.com/article/ardhja-e-mergates-kjo-eshte-gjendja-ne-pikat-kufitare
+2026-12-24 06:42,yes,vermice,out,5,10,,KosovaPress,https://kosovapress.com/article/ardhja-e-mergates-kjo-eshte-gjendja-ne-pikat-kufitare
+2026-12-23 20:02,yes,dheu-i-bardhe,in,,120,900,Indeksonline,https://indeksonline.net/dheu-i-bardhe-me-pritje-deri-ne-dy-ore-krijohen-kolona-ne-kufi/
+2026-12-23 20:02,yes,jarinje,in,10,15,100,Indeksonline,https://indeksonline.net/dheu-i-bardhe-me-pritje-deri-ne-dy-ore-krijohen-kolona-ne-kufi/
+2026-12-23 20:02,yes,merdare,in,5,10,,Indeksonline,https://indeksonline.net/dheu-i-bardhe-me-pritje-deri-ne-dy-ore-krijohen-kolona-ne-kufi/
+2026-12-23 20:02,yes,vermice,in,5,10,,Indeksonline,https://indeksonline.net/dheu-i-bardhe-me-pritje-deri-ne-dy-ore-krijohen-kolona-ne-kufi/
+2026-12-23 13:11,yes,merdare,in,5,10,0,Dukagjini,https://www.dukagjini.com/sq/2026/12/kolona-pikat-kufitare-pritjet-10-minuta-merdare/
+2026-12-23 13:11,yes,merdare,out,3,5,0,Dukagjini,https://www.dukagjini.com/sq/2026/12/kolona-pikat-kufitare-pritjet-10-minuta-merdare/
+2026-12-22 16:04,yes,merdare,in,3,5,0,Veriu,https://veriu.info/ardhja-e-mergimtareve-kjo-eshte-gjendja-ne-pikat-kufitare-5/
+2026-12-21 16:33,yes,merdare,in,3,5,,Llapi,https://www.llapi.info/ardhja-e-mergimtareve-kjo-eshte-gjendja-neper-pikat-kufitare/
+2026-12-20 08:15,yes,merdare,in,10,15,,Arbresh.info,https://www.arbresh.info/lajmet/pritjet-ne-kufi-deri-ne-15-minuta-merdarja-me-e-ngarkuara/
+2026-12-20 08:15,yes,jarinje,in,5,10,,Arbresh.info,https://www.arbresh.info/lajmet/pritjet-ne-kufi-deri-ne-15-minuta-merdarja-me-e-ngarkuara/
+2026-10-25 15:03,no,jarinje,out,,240,3500,Albeu,https://albeu.com/english/up-to-four-hours-of-waiting-at-the-kosovo-serbia-border-with-queues-stretching-for-kilometers/1072970/
+2026-10-25 15:03,no,jarinje,in,,180,,Albeu,https://albeu.com/english/up-to-four-hours-of-waiting-at-the-kosovo-serbia-border-with-queues-stretching-for-kilometers/1072970/
+2026-10-25 15:03,no,merdare,out,90,120,3000,Albeu,https://albeu.com/english/up-to-four-hours-of-waiting-at-the-kosovo-serbia-border-with-queues-stretching-for-kilometers/1072970/
+2026-10-25 15:03,no,merdare,in,30,40,,Albeu,https://albeu.com/english/up-to-four-hours-of-waiting-at-the-kosovo-serbia-border-with-queues-stretching-for-kilometers/1072970/
+2026-08-29 08:10,yes,merdare,out,20,25,150,Mediafokus,https://mediafokus.info/mengjesi-nis-me-kolona-kaq-minuta-shkojne-pritjet-ne-pikat-kufitare/
+2026-08-29 08:10,yes,dheu-i-bardhe,out,15,20,,Mediafokus,https://mediafokus.info/mengjesi-nis-me-kolona-kaq-minuta-shkojne-pritjet-ne-pikat-kufitare/
+2026-08-26 07:20,yes,merdare,out,,30,,Arbresh.info,https://www.arbresh.info/lajmet/pikat-kufitare-pa-kolona-te-gjata-pritjet-ne-merdare-deri-ne-30-minuta/
+2026-08-16 07:51,yes,dheu-i-bardhe,out,35,35,200,Telegrafi,https://telegrafi.com/mengjes-i-ngarkuar-ne-kufi-pritje-dhe-kolona-ne-disa-pika/
+2026-08-16 07:51,yes,merdare,out,20,30,300,Telegrafi,https://telegrafi.com/mengjes-i-ngarkuar-ne-kufi-pritje-dhe-kolona-ne-disa-pika/
+2026-08-15 19:26,yes,dheu-i-bardhe,in,,40,200,Qendra.info,https://www.qendra.info/fluksi-ne-kufi-kolona-deri-ne-250-metra-ne-dheu-i-bardhe/
+2026-08-15 19:26,yes,dheu-i-bardhe,out,,60,250,Qendra.info,https://www.qendra.info/fluksi-ne-kufi-kolona-deri-ne-250-metra-ne-dheu-i-bardhe/
+2026-08-15 19:26,yes,merdare,out,10,15,,Qendra.info,https://www.qendra.info/fluksi-ne-kufi-kolona-deri-ne-250-metra-ne-dheu-i-bardhe/
+2026-08-15 19:26,yes,jarinje,out,20,20,,Qendra.info,https://www.qendra.info/fluksi-ne-kufi-kolona-deri-ne-250-metra-ne-dheu-i-bardhe/
+2026-08-09 17:15,yes,dheu-i-bardhe,in,,60,500,Qendra.info,https://www.qendra.info/kolona-ne-kufi-pritje-deri-ne-20-minuta-ne-hani-i-elezit-60-minuta-ne-dheu-i-bardhe/
+2026-08-09 17:15,yes,hani-i-elezit,in,,20,200,Qendra.info,https://www.qendra.info/kolona-ne-kufi-pritje-deri-ne-20-minuta-ne-hani-i-elezit-60-minuta-ne-dheu-i-bardhe/
+2026-08-08 14:09,yes,merdare,out,,90,1200,Qendra.info,https://www.qendra.info/kolona-te-gjata-ne-disa-pika-kufitare-pritje-deri-ne-60-minuta/
+2026-08-08 14:09,yes,jarinje,in,55,60,800,Qendra.info,https://www.qendra.info/kolona-te-gjata-ne-disa-pika-kufitare-pritje-deri-ne-60-minuta/
+2026-08-08 14:09,yes,mucibabe,in,60,60,1000,Qendra.info,https://www.qendra.info/kolona-te-gjata-ne-disa-pika-kufitare-pritje-deri-ne-60-minuta/
+2026-08-08 14:09,yes,dheu-i-bardhe,out,15,15,50,Qendra.info,https://www.qendra.info/kolona-te-gjata-ne-disa-pika-kufitare-pritje-deri-ne-60-minuta/
+2026-08-08 10:22,yes,dheu-i-bardhe,out,,200,500,Albeu,https://albeu.com/english/500-meter-queue-at-dheu-i-bardhe-exit-wait-exceeds-three-hours/962822/
+2026-08-08 10:22,yes,merdare,out,50,60,1000,Albeu,https://albeu.com/english/500-meter-queue-at-dheu-i-bardhe-exit-wait-exceeds-three-hours/962822/
+2026-07-30 20:16,yes,dheu-i-bardhe,in,,90,400,Radio Kosova e Lirë,https://www.radiokosovaelire.com/kolona-te-gjata-ne-kufi-deri-ne-90-minuta-pritje-te-dheu-i-bardhe/
+2026-07-30 20:16,yes,merdare,in,25,30,300,Radio Kosova e Lirë,https://www.radiokosovaelire.com/kolona-te-gjata-ne-kufi-deri-ne-90-minuta-pritje-te-dheu-i-bardhe/
+2026-01-05 21:50,yes,merdare,out,40,60,600,Telegrafi,https://telegrafi.com/en/Calm-situation-at-the-borders--only-three-points-with-long-waits/
+2026-01-05 21:50,yes,dheu-i-bardhe,out,30,40,300,Telegrafi,https://telegrafi.com/en/Calm-situation-at-the-borders--only-three-points-with-long-waits/
+2026-01-05 21:50,yes,mucibabe,out,30,30,500,Telegrafi,https://telegrafi.com/en/Calm-situation-at-the-borders--only-three-points-with-long-waits/
+2025-07-30 07:12,yes,merdare,in,3,5,,ATV,https://atvlive.tv/kjo-eshte-gjendja-ne-pikat-kufitare/
