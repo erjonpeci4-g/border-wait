@@ -1,0 +1,41 @@
+name: collect
+# Once an hour, about half a minute each: roughly 740 of the free minutes a month.
+# Each page holds the last eight reports (about three hours), so a late or skipped run loses nothing.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: collect
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: pipeline, path: code }
+      - uses: actions/checkout@v4
+        with: { ref: data, path: live }
+      - name: Read the pages
+        run: cd code && python3 -m pipeline.collect ../live/raw
+      - name: Keep the raw copy
+        if: always()
+        working-directory: live
+        run: |
+          git config user.name "border-wait collector"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add raw && git commit -qm "readings $(date -u +%FT%H:%MZ)" && git push -q
+      - name: Tell the owner once when the source goes quiet
+        env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+        run: |
+          quiet=$(jq .quiet live/raw/status.json)
+          open=$(gh issue list --state open --search "in:title Source went quiet" --json number --jq '.[0].number // empty')
+          if [ "$quiet" = true ] && [ -z "$open" ]; then
+            gh issue create --title "Source went quiet" --body "$(cat live/raw/status.json)"
+          elif [ "$quiet" = false ] && [ -n "$open" ]; then
+            gh issue close "$open" --comment "Readings are back. $(cat live/raw/status.json)"
+          fi
