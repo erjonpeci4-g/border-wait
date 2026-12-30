@@ -26,3 +26,4 @@ fetched_at,source,status,block,url
 2026-12-30T00:29:27+00:00,mpb,ok,c84cd5d0bf351321,https://mpb.rks-gov.net/
 2026-12-30T07:50:50+00:00,mpb,ok,4d8e34546ac1c45e,https://mpb.rks-gov.net/
 2026-12-30T12:45:13+00:00,mpb,ok,53b2f242cfa82145,https://mpb.rks-gov.net/
+2026-12-30T20:12:04+00:00,mpb,URLError: <urlopen error timed out>,,https://mpb.rks-gov.net/

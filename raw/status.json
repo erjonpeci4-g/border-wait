@@ -1,7 +1,7 @@
 {
- "checked_at": "2026-12-30T12:45:13+00:00",
- "status": "ok",
- "block": "53b2f242cfa82145",
- "ministry_updated_at": "2026-12-30T12:10:56+01:00",
- "quiet": false
+ "checked_at": "2026-12-30T20:12:04+00:00",
+ "status": "URLError: <urlopen error timed out>",
+ "block": "",
+ "ministry_updated_at": null,
+ "quiet": true
 }
